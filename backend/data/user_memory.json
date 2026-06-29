@@ -1,0 +1,150 @@
+{
+    "threat_history": [
+        {
+            "id": 1,
+            "timestamp": "2026-06-29T10:18:36.692237",
+            "query": "URGENT: Your Chase bank account has been suspended. Please click here to verify within 24 hours: http://chase-verify.com/login",
+            "threat_type": "Banking Phishing Email",
+            "risk_score": 90,
+            "embedding": null
+        },
+        {
+            "id": 2,
+            "timestamp": "2026-06-29T10:28:52.660566",
+            "query": "Congratulations! You have been selected for Google internship. Pay ₹999 registration fee to confirm your seat.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 3,
+            "timestamp": "2026-06-29T11:08:56.464351",
+            "query": "Congratulations! You have been selected for Google internship. Pay ₹999 registration fee to confirm your seat.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 4,
+            "timestamp": "2026-06-29T11:08:57.491019",
+            "query": "URGENT: Your Chase bank account has been suspended. Please click here to verify within 24 hours: http://chase-verify.com/login",
+            "threat_type": "Banking Phishing Email",
+            "risk_score": 90,
+            "embedding": null
+        },
+        {
+            "id": 5,
+            "timestamp": "2026-06-29T11:08:59.372588",
+            "query": "Congratulations! You have been selected for Google internship. Pay ₹999 registration fee to confirm your seat.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 6,
+            "timestamp": "2026-06-29T11:09:00.125257",
+            "query": "Congratulations! You have been selected for Google internship. Pay ₹999 registration fee to confirm your seat.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 7,
+            "timestamp": "2026-06-29T11:09:03.776460",
+            "query": "Congratulations! You have been selected for Google internship. Pay ₹999 registration fee to confirm your seat.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 8,
+            "timestamp": "2026-06-29T11:09:05.482436",
+            "query": "Congratulations! You have been selected for Google internship. Pay ₹999 registration fee to confirm your seat.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 9,
+            "timestamp": "2026-06-29T11:41:15.214231",
+            "query": "Congratulations! You won Google internship. Pay ₹999 registration fee.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 10,
+            "timestamp": "2026-06-29T11:41:19.981410",
+            "query": "Congratulations! You won Google internship. Pay ₹999 registration fee.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 11,
+            "timestamp": "2026-06-29T11:41:21.596156",
+            "query": "Congratulations! You won Google internship. Pay ₹999 registration fee.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 12,
+            "timestamp": "2026-06-29T11:49:38.333198",
+            "query": "https://hdfc-bank-account-update-support.com",
+            "threat_type": "Suspicious URL",
+            "risk_score": 55,
+            "embedding": null
+        },
+        {
+            "id": 13,
+            "timestamp": "2026-06-29T11:49:43.483608",
+            "query": "https://hdfc-bank-account-update-support.com",
+            "threat_type": "Suspicious URL",
+            "risk_score": 55,
+            "embedding": null
+        }
+    ],
+    "user_preferences": {
+        "alert_threshold": "medium",
+        "theme": "dark"
+    },
+    "learning_history": [
+        {
+            "timestamp": "2026-06-29T11:11:00.986371",
+            "topic": "Scammers exploit greed (high salaries) and desperation (students seeking internships to build resumes) combined with trust (impersonating real companies).",
+            "quiz_passed": false,
+            "score": 0
+        },
+        {
+            "timestamp": "2026-06-29T11:29:04.415724",
+            "topic": "Scammers exploit greed (high salaries) and desperation (students seeking internships to build resumes) combined with trust (impersonating real companies).",
+            "quiz_passed": false,
+            "score": 0
+        },
+        {
+            "timestamp": "2026-06-29T11:29:33.221614",
+            "topic": "Scammers exploit greed (high salaries) and desperation (students seeking internships to build resumes) combined with trust (impersonating real companies).",
+            "quiz_passed": false,
+            "score": 0
+        },
+        {
+            "timestamp": "2026-06-29T11:29:36.553648",
+            "topic": "Scammers exploit greed (high salaries) and desperation (students seeking internships to build resumes) combined with trust (impersonating real companies).",
+            "quiz_passed": false,
+            "score": 0
+        },
+        {
+            "timestamp": "2026-06-29T11:29:40.319874",
+            "topic": "Scammers exploit greed (high salaries) and desperation (students seeking internships to build resumes) combined with trust (impersonating real companies).",
+            "quiz_passed": false,
+            "score": 0
+        },
+        {
+            "timestamp": "2026-06-29T11:50:10.887902",
+            "topic": "Scammers exploit greed (high salaries) and desperation (students seeking internships to build resumes) combined with trust (impersonating real companies).",
+            "quiz_passed": false,
+            "score": 0
+        }
+    ]
+}

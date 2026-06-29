@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield AI - Cybersecurity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="shield-logo">
+                    <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h2>CyberShield <span class="neon-text">AI</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-dashboard">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    Dashboard
+                </button>
+                <button class="nav-item" id="nav-quiz">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    Learning Center
+                </button>
+                <button class="nav-item" id="nav-simulator">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    Scam Simulator
+                </button>
+                <button class="nav-item" id="nav-intel">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    Threat Intel
+                </button>
+            </nav>
+
+            <div class="memory-sidebar-section">
+                <h3><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Scan History</h3>
+                <div class="history-list" id="history-list">
+                    <p class="empty-history">No threat scans yet</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>Guardrails Active</span>
+                </div>
+                <div class="profile-info">
+                    <span class="user-role">Student Account</span>
+                </div>
+            </header>
+
+            <!-- Multi-Agent Trace visualization -->
+            <div class="agent-visualization-container hidden" id="agent-vis-container">
+                <div class="vis-header">
+                    <h4>🕵️ Multi-Agent Activity Trace</h4>
+                    <span class="active-agent-badge" id="active-agent-name">Coordinator Active</span>
+                </div>
+                <div class="vis-flow">
+                    <div class="vis-node" id="node-coordinator">
+                        <div class="node-icon">C</div>
+                        <span>Coordinator</span>
+                    </div>
+                    <div class="vis-connector" id="conn-phishing"></div>
+                    <div class="vis-node" id="node-phishing">
+                        <div class="node-icon">P</div>
+                        <span>Phishing Agent</span>
+                    </div>
+                    <div class="vis-connector" id="conn-url"></div>
+                    <div class="vis-node" id="node-url">
+                        <div class="node-icon">U</div>
+                        <span>URL Agent</span>
+                    </div>
+                    <div class="vis-connector" id="conn-awareness"></div>
+                    <div class="vis-node" id="node-awareness">
+                        <div class="node-icon">A</div>
+                        <span>Awareness Agent</span>
+                    </div>
+                </div>
+                <div class="vis-log" id="vis-log-list">
+                    <!-- Dynamically populated trace logs -->
+                </div>
+            </div>
+
+            <div class="dashboard-grid" id="dashboard-grid">
+                <!-- Left Column: Input Control Panel -->
+                <section class="panel-card input-panel">
+                    <div class="panel-header">
+                        <h2>Threat Analysis Center</h2>
+                        <p>Analyze emails, text messages, URLs, or search for cybersecurity threat information.</p>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" id="tab-phishing">Message Scanner</button>
+                        <button class="tab-btn" id="tab-url">URL Guard</button>
+                        <button class="tab-btn" id="tab-awareness">Threat Lookup</button>
+                    </div>
+
+                    <div class="tab-content" id="phishing-content">
+                        <label for="phishing-input">Copy and paste suspicious emails, SMS messages, or job offers below:</label>
+                        <textarea id="phishing-input" placeholder="Example: Dear User, your bank account has been locked. Verify details immediately by clicking here..."></textarea>
+                        <button class="action-btn" id="btn-scan-phishing">Analyze Message</button>
+                    </div>
+
+                    <div class="tab-content hidden" id="url-content">
+                        <label for="url-input">Enter a website URL to scan domain safety indicators:</label>
+                        <input type="text" id="url-input" placeholder="Example: secure-login-paypal.xyz">
+                        <button class="action-btn" id="btn-scan-url">Scan Link reputation</button>
+                    </div>
+
+                    <div class="tab-content hidden" id="awareness-content">
+                        <label for="awareness-input">Enter a security threat type to read attacker psychology and safety tips:</label>
+                        <input type="text" id="awareness-input" placeholder="Example: internship scam, smishing, spear phishing...">
+                        <button class="action-btn" id="btn-scan-awareness">Search Threat Database</button>
+                    </div>
+                </section>
+
+                <!-- Right Column: Interactive Results Panel -->
+                <section class="panel-card results-panel" id="results-panel">
+                    <div class="empty-state" id="empty-state">
+                        <div class="scan-anim-icon">
+                            <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h3>Awaiting Threat Input</h3>
+                        <p>Paste a message or URL and click scan. The coordinator agent will clean inputs, consult memory context, and generate a safety report.</p>
+                    </div>
+
+                    <div class="analysis-results hidden" id="analysis-results">
+                        <div class="results-header">
+                            <div class="header-left">
+                                <span class="threat-badge" id="result-badge">High Risk</span>
+                                <h3 id="result-title">Banking Scam</h3>
+                                <button class="report-download-btn" id="btn-download-report" title="Download Security Audit Report">
+                                    <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                    Get Audit Report
+                                </button>
+                            </div>
+                            <div class="gauge-container">
+                                <!-- Risk Score Gauge SVG -->
+                                <svg class="risk-gauge" viewBox="0 0 100 50">
+                                    <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#223" stroke-width="8" stroke-linecap="round"></path>
+                                    <path class="gauge-fill" id="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#gauge-gradient)" stroke-dasharray="126" stroke-dashoffset="126" stroke-width="8" stroke-linecap="round"></path>
+                                    <defs>
+                                        <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#00ffcc"></stop>
+                                            <stop offset="50%" stop-color="#ffcc00"></stop>
+                                            <stop offset="100%" stop-color="#ff3366"></stop>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="risk-score-text"><span id="risk-score-val">0</span><span class="max-val">/100</span></div>
+                                <span class="gauge-label">Risk Level</span>
+                            </div>
+                        </div>
+
+                        <!-- Context memory reminder alert if present -->
+                        <div class="memory-alert hidden" id="memory-alert">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <span id="memory-alert-text">Similar to your previous search.</span>
+                        </div>
+
+                        <div class="result-details">
+                            <div class="info-card">
+                                <h4>Attack Technique</h4>
+                                <p id="result-technique">Credential Harvesting via Urgency bait.</p>
+                            </div>
+
+                            <div class="info-card">
+                                <h4>Detected Threat Indicators / Evidence</h4>
+                                <ul class="evidence-list" id="result-evidence">
+                                    <li>Uses urgent terminology.</li>
+                                </ul>
+                            </div>
+
+                            <div class="info-card highlight-card">
+                                <h4>Safety Recommendations</h4>
+                                <p id="result-recommendations">Log in directly via official channels only.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Awareness Result Block -->
+                    <div class="awareness-results hidden" id="awareness-results">
+                        <h3 class="topic-title" id="learn-topic">Job Scam</h3>
+                        
+                        <div class="learning-info-block">
+                            <h4>How Attacker Psychological Manipulation Works</h4>
+                            <p id="learn-psychology">Scammers abuse urgency and hope to trick students.</p>
+                        </div>
+
+                        <div class="learning-info-block">
+                            <h4>Simplifying the Threat Concept</h4>
+                            <p id="learn-explanation">They give you money and ask for it back before the bank bounces it.</p>
+                        </div>
+
+                        <div class="learning-info-block">
+                            <h4>Key Prevention Strategies</h4>
+                            <ul class="prevention-list" id="learn-tips">
+                                <li>Check the emails ending.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Interactive Quiz Block -->
+                        <div class="quiz-card" id="quiz-block">
+                            <h4>💡 Knowledge Check Challenge</h4>
+                            <p class="quiz-question" id="quiz-question">Question goes here?</p>
+                            <div class="quiz-options" id="quiz-options">
+                                <!-- Option buttons will generate here -->
+                            </div>
+                            <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Scam Training Simulator Section -->
+            <div class="panel-card simulator-panel hidden" id="simulator-panel">
+                <div class="panel-header">
+                    <h2>Scam Training Simulator</h2>
+                    <p>Develop defense reflexes. Request a suspicious roleplay scenario, input how you would respond, and let the AI grade your safety score.</p>
+                </div>
+                
+                <div class="sim-grid">
+                    <div class="sim-left">
+                        <div class="sim-controls">
+                            <label for="sim-category-select">Select Threat Vector:</label>
+                            <select id="sim-category-select">
+                                <option value="Smishing">Smishing (SMS Scam)</option>
+                                <option value="Fake Job">Fake Job / Internship Offer</option>
+                                <option value="Credential">Credential Harvesting Alert</option>
+                                <option value="Bank">Urgent Banking Fraud Alert</option>
+                            </select>
+                            <button class="action-btn" id="btn-generate-scenario">Generate Scenario</button>
+                        </div>
+                        
+                        <div class="sim-scenario-box hidden" id="sim-scenario-box">
+                            <div class="sim-scenario-header">
+                                <span class="category-tag" id="sim-scenario-cat">Smishing</span>
+                                <h4>Scam Scenario Message:</h4>
+                            </div>
+                            <div class="sim-scenario-text" id="sim-scenario-text">
+                                USPS Alert: ZIP Code invalid...
+                            </div>
+                            <div class="sim-roleplay-prompt" id="sim-roleplay-prompt">
+                                How would you respond to this text?
+                            </div>
+                            
+                            <div class="sim-response-input">
+                                <label for="sim-user-input">Your Response Action:</label>
+                                <textarea id="sim-user-input" placeholder="Type exactly what you would say or do (e.g., 'I would delete it and block the sender', or 'I would click to check')"></textarea>
+                                <button class="action-btn" id="btn-submit-simulation">Submit Response for Grading</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sim-right">
+                        <div class="empty-state" id="sim-empty-grade">
+                            <div class="scan-anim-icon">
+                                <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            </div>
+                            <h3>Awaiting Response</h3>
+                            <p>Generate a training scenario, enter your response, and submit. The Coordinator Agent will grade your safety reflexes.</p>
+                        </div>
+                        
+                        <div class="sim-grade-card hidden" id="sim-grade-card">
+                            <div class="grade-score-header">
+                                <div class="grade-score-gauge">
+                                    <div class="score-circle">
+                                        <span id="sim-score-val">0</span>
+                                        <span class="score-label">Safety Score</span>
+                                    </div>
+                                </div>
+                                <div class="grade-verdict">
+                                    <h4>Grade Verdict: <span id="sim-verdict-val">EXCELLENT</span></h4>
+                                </div>
+                            </div>
+                            
+                            <div class="grade-details">
+                                <div class="grade-section">
+                                    <h5>💪 Strengths & Safe Decisions</h5>
+                                    <ul id="sim-strengths-list"></ul>
+                                </div>
+                                <div class="grade-section">
+                                    <h5>⚠️ Weaknesses & Vulnerabilities</h5>
+                                    <ul id="sim-weaknesses-list"></ul>
+                                </div>
+                                <div class="grade-section">
+                                    <h5>📘 Key Action Recommendations</h5>
+                                    <ul id="sim-recommendations-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threat Intelligence Dashboard -->
+            <div class="panel-card intel-panel hidden" id="intel-panel">
+                <div class="panel-header">
+                    <h2>Threat Intelligence Dashboard</h2>
+                    <p>Real-time telemetry gathered from all user-submitted threat scans and agent history logs.</p>
+                </div>
+                
+                <div class="intel-grid">
+                    <div class="intel-stats">
+                        <div class="stat-card">
+                            <h3>Total Threat Scans</h3>
+                            <div class="stat-num" id="intel-total-scans">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>High Risk Detected</h3>
+                            <div class="stat-num color-danger" id="intel-high-scans">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Medium Risk Detected</h3>
+                            <div class="stat-num color-warning" id="intel-med-scans">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Safe Elements Logged</h3>
+                            <div class="stat-num color-success" id="intel-safe-scans">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="intel-charts">
+                        <div class="chart-card">
+                            <h4>Threat Type Breakdown</h4>
+                            <div class="custom-chart-bar" id="intel-chart-categories">
+                                <!-- Styled telemetry bars -->
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h4>Scanned Risk Score Trend (Last 10 Scans)</h4>
+                            <div class="custom-trend-chart" id="intel-chart-trend">
+                                <!-- Styled CSS trend blocks -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Human In The Loop Modal Trigger Simulation -->
+    <div class="modal-backdrop hidden" id="hitl-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="#ff3366" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="feather"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <h3>Security Clearance Required</h3>
+            </div>
+            <div class="modal-body">
+                <p id="hitl-prompt-text">The domain has a suspicious TLD. Proceed with deep analysis?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary-btn" id="btn-hitl-cancel">Block Scan</button>
+                <button class="modal-btn primary-btn" id="btn-hitl-confirm">Allow Scan</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

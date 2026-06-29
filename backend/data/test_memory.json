@@ -1,0 +1,192 @@
+{
+    "threat_history": [
+        {
+            "id": 1,
+            "timestamp": "2026-06-29T10:06:46.453395",
+            "query": "Hey, are we still meeting for lunch at 12:30? Let me know if you want to change places.",
+            "threat_type": "None (Safe Message)",
+            "risk_score": 5,
+            "embedding": null
+        },
+        {
+            "id": 2,
+            "timestamp": "2026-06-29T10:07:09.520896",
+            "query": "Congratulations! Your application for the remote data entry internship has been approved. You will earn $45/hour. We will send you a check to purchase your home office equipment. Please message our HR manager on Telegram @ScamCareers to start immediately.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 3,
+            "timestamp": "2026-06-29T10:07:11.939854",
+            "query": "http://chase-security-verify.com/login",
+            "threat_type": "Suspicious URL",
+            "risk_score": 70,
+            "embedding": null
+        },
+        {
+            "id": 4,
+            "timestamp": "2026-06-29T10:07:11.944626",
+            "query": "Hey, are we still meeting for lunch at 12:30? Let me know if you want to change places.",
+            "threat_type": "None (Safe Message)",
+            "risk_score": 5,
+            "embedding": null
+        },
+        {
+            "id": 5,
+            "timestamp": "2026-06-29T10:07:32.316536",
+            "query": "Congratulations! Your application for the remote data entry internship has been approved. You will earn $45/hour. We will send you a check to purchase your home office equipment. Please message our HR manager on Telegram @ScamCareers to start immediately.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 6,
+            "timestamp": "2026-06-29T10:07:32.319252",
+            "query": "URGENT: Your Chase bank account has been suspended due to suspicious activity. Please click the link below to verify your identity and restore access within 24 hours: http://chase-security-verify.com/login",
+            "threat_type": "Banking Phishing Email",
+            "risk_score": 90,
+            "embedding": null
+        },
+        {
+            "id": 7,
+            "timestamp": "2026-06-29T10:07:32.321437",
+            "query": "Hey, are we still meeting for lunch at 12:30? Let me know if you want to change places.",
+            "threat_type": "None (Safe Message)",
+            "risk_score": 5,
+            "embedding": null
+        },
+        {
+            "id": 8,
+            "timestamp": "2026-06-29T10:36:52.559886",
+            "query": "Congratulations! Your application for the remote data entry internship has been approved. You will earn $45/hour. We will send you a check to purchase your home office equipment. Please message our HR manager on Telegram @ScamCareers to start immediately.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 9,
+            "timestamp": "2026-06-29T10:36:52.563290",
+            "query": "URGENT: Your Chase bank account has been suspended due to suspicious activity. Please click the link below to verify your identity and restore access within 24 hours: http://chase-security-verify.com/login",
+            "threat_type": "Banking Phishing Email",
+            "risk_score": 90,
+            "embedding": null
+        },
+        {
+            "id": 10,
+            "timestamp": "2026-06-29T10:36:52.565464",
+            "query": "Hey, are we still meeting for lunch at 12:30? Let me know if you want to change places.",
+            "threat_type": "None (Safe Message)",
+            "risk_score": 5,
+            "embedding": null
+        },
+        {
+            "id": 11,
+            "timestamp": "2026-06-29T11:05:07.539320",
+            "query": "Congratulations! Your application for the remote data entry internship has been approved. You will earn $45/hour. We will send you a check to purchase your home office equipment. Please message our HR manager on Telegram @ScamCareers to start immediately.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 12,
+            "timestamp": "2026-06-29T11:05:07.542075",
+            "query": "URGENT: Your Chase bank account has been suspended due to suspicious activity. Please click the link below to verify your identity and restore access within 24 hours: http://chase-security-verify.com/login",
+            "threat_type": "Banking Phishing Email",
+            "risk_score": 90,
+            "embedding": null
+        },
+        {
+            "id": 13,
+            "timestamp": "2026-06-29T11:05:07.544623",
+            "query": "Hey, are we still meeting for lunch at 12:30? Let me know if you want to change places.",
+            "threat_type": "None (Safe Message)",
+            "risk_score": 5,
+            "embedding": null
+        },
+        {
+            "id": 14,
+            "timestamp": "2026-06-29T11:32:37.521725",
+            "query": "Congratulations! Your application for the remote data entry internship has been approved. You will earn $45/hour. We will send you a check to purchase your home office equipment. Please message our HR manager on Telegram @ScamCareers to start immediately.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 15,
+            "timestamp": "2026-06-29T11:32:37.524405",
+            "query": "URGENT: Your Chase bank account has been suspended due to suspicious activity. Please click the link below to verify your identity and restore access within 24 hours: http://chase-security-verify.com/login",
+            "threat_type": "Banking Phishing Email",
+            "risk_score": 90,
+            "embedding": null
+        },
+        {
+            "id": 16,
+            "timestamp": "2026-06-29T11:32:37.526537",
+            "query": "Hey, are we still meeting for lunch at 12:30? Let me know if you want to change places.",
+            "threat_type": "None (Safe Message)",
+            "risk_score": 5,
+            "embedding": null
+        },
+        {
+            "id": 17,
+            "timestamp": "2026-06-29T11:34:07.867605",
+            "query": "Congratulations! Your application for the remote data entry internship has been approved. You will earn $45/hour. We will send you a check to purchase your home office equipment. Please message our HR manager on Telegram @ScamCareers to start immediately.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 18,
+            "timestamp": "2026-06-29T11:34:07.870155",
+            "query": "URGENT: Your Chase bank account has been suspended due to suspicious activity. Please click the link below to verify your identity and restore access within 24 hours: http://chase-security-verify.com/login",
+            "threat_type": "Banking Phishing Email",
+            "risk_score": 90,
+            "embedding": null
+        },
+        {
+            "id": 19,
+            "timestamp": "2026-06-29T11:34:07.872520",
+            "query": "Hey, are we still meeting for lunch at 12:30? Let me know if you want to change places.",
+            "threat_type": "None (Safe Message)",
+            "risk_score": 5,
+            "embedding": null
+        },
+        {
+            "id": 20,
+            "timestamp": "2026-06-29T11:53:48.796212",
+            "query": "Congratulations! Your application for the remote data entry internship has been approved. You will earn $45/hour. We will send you a check to purchase your home office equipment. Please message our HR manager on Telegram @ScamCareers to start immediately.",
+            "threat_type": "Fake Job / Internship Scam",
+            "risk_score": 85,
+            "embedding": null
+        },
+        {
+            "id": 21,
+            "timestamp": "2026-06-29T11:53:48.799472",
+            "query": "URGENT: Your Chase bank account has been suspended due to suspicious activity. Please click the link below to verify your identity and restore access within 24 hours: http://chase-security-verify.com/login",
+            "threat_type": "Banking Phishing Email",
+            "risk_score": 90,
+            "embedding": null
+        },
+        {
+            "id": 22,
+            "timestamp": "2026-06-29T11:53:48.802711",
+            "query": "Hey, are we still meeting for lunch at 12:30? Let me know if you want to change places.",
+            "threat_type": "None (Safe Message)",
+            "risk_score": 5,
+            "embedding": null
+        }
+    ],
+    "user_preferences": {
+        "alert_threshold": "medium",
+        "theme": "dark"
+    },
+    "learning_history": [
+        {
+            "timestamp": "2026-06-29T10:06:46.445268",
+            "topic": "Scammers exploit greed (high salaries) and desperation (students seeking internships to build resumes) combined with trust (impersonating real companies).",
+            "quiz_passed": false,
+            "score": 0
+        }
+    ]
+}
