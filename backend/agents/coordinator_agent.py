@@ -158,7 +158,7 @@ class CoordinatorAgent:
             
             # Simulated Human-In-The-Loop check: High-risk or unknown TLDs
             is_suspicious_tld = any(tld in target_url.lower() for tld in [".xyz", ".zip", ".top", ".click"])
-            if is_suspicious_tld and not target_url.startswith("approved:"):
+            if is_suspicious_tld and not user_input.startswith("approved:") and not sanitized_input.startswith("approved:"):
                 hitl_req = True
                 hitl_pr = f"Security Check: The domain '{target_url}' uses a high-threat TLD. Proceed with deep analysis?"
                 trace.append("6. Coordinator Agent: Flagged high-risk TLD. Suspending execution for Human-in-the-Loop review.")

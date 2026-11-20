@@ -13,9 +13,17 @@ load_dotenv()
 
 # Initialize managers and agents
 from backend.memory.memory_manager import MemoryManager
+from backend.security.auth_manager import AuthManager
 from backend.agents.coordinator_agent import CoordinatorAgent
+from backend.models import (
+    UserRegisterRequest, UserLoginRequest, ForgotPasswordRequest, 
+    ResetPasswordRequest, UpdateThemeRequest
+)
+from fastapi import Header
+from typing import Optional
 
 memory_manager = MemoryManager()
+auth_manager = AuthManager()
 coordinator = CoordinatorAgent(memory_manager=memory_manager)
 
 app = FastAPI(
@@ -32,6 +40,86 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# -------------------------------------------------------------
+# Authentication API Endpoints
+# -------------------------------------------------------------
+@app.post("/api/auth/register")
+def register_user(req: UserRegisterRequest):
+    """Registers a new user account."""
+    success, message, data = auth_manager.register_user(
+        name=req.name,
+        email=req.email,
+        username=req.username,
+        password=req.password
+    )
+    if not success:
+        raise HTTPException(status_code=400, detail=message)
+    return {"status": "success", "message": message, "data": data}
+
+@app.post("/api/auth/login")
+def login_user(req: UserLoginRequest):
+    """Authenticates user with username or email, enforcing lockout rules."""
+    success, message, data = auth_manager.login_user(
+        login_identifier=req.login_identifier,
+        password=req.password
+    )
+    if not success:
+        raise HTTPException(status_code=401, detail=message)
+    return {"status": "success", "message": message, "data": data}
+
+@app.post("/api/auth/forgot-password")
+def forgot_password(req: ForgotPasswordRequest):
+    """Generates password reset token."""
+    success, message, token = auth_manager.request_password_reset(req.email)
+    return {"status": "success", "message": message, "reset_token": token}
+
+@app.post("/api/auth/reset-password")
+def reset_password(req: ResetPasswordRequest):
+    """Resets user password using reset token."""
+    success, message = auth_manager.reset_password(
+        email=req.email,
+        token=req.token,
+        new_password=req.new_password
+    )
+    if not success:
+        raise HTTPException(status_code=400, detail=message)
+    return {"status": "success", "message": message}
+
+@app.post("/api/auth/logout")
+def logout_user():
+    """Logs out user."""
+    return {"status": "success", "message": "Logged out successfully."}
+
+@app.get("/api/auth/me")
+def get_current_user(authorization: Optional[str] = Header(None)):
+    """Retrieves active user profile using JWT authorization header."""
+    if not authorization or not authorization.startswith("Bearer "):
+        return {"authenticated": False, "user": None}
+    
+    token = authorization.split(" ")[1]
+    payload = auth_manager.decode_access_token(token)
+    if not payload or "sub" not in payload:
+        return {"authenticated": False, "user": None}
+        
+    user = auth_manager.get_user_by_id(payload["sub"])
+    if not user:
+        return {"authenticated": False, "user": None}
+        
+    return {"authenticated": True, "user": user}
+
+@app.post("/api/auth/theme")
+def sync_theme_preference(req: UpdateThemeRequest, authorization: Optional[str] = Header(None)):
+    """Syncs theme selection to user's database profile."""
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split(" ")[1]
+        payload = auth_manager.decode_access_token(token)
+        if payload and "sub" in payload:
+            auth_manager.update_theme_preference(payload["sub"], req.theme)
+            return {"status": "success", "message": f"Updated user theme to {req.theme}"}
+            
+    memory_manager.update_preference("theme", req.theme)
+    return {"status": "success", "message": f"Updated guest theme to {req.theme}"}
 
 # Request Models
 class ScanRequest(BaseModel):

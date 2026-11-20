@@ -45,3 +45,26 @@ class SimulationGrade(BaseModel):
     strengths: List[str] = Field(..., description="What the user did right")
     weaknesses: List[str] = Field(..., description="What the user did wrong")
     recommendations: List[str] = Field(..., description="Educational advice")
+
+# Authentication Models
+class UserRegisterRequest(BaseModel):
+    name: str = Field(..., min_length=2, description="Full Name")
+    email: str = Field(..., description="Email address")
+    username: Optional[str] = Field(None, description="Optional Username")
+    password: str = Field(..., min_length=8, description="Account Password")
+
+class UserLoginRequest(BaseModel):
+    login_identifier: str = Field(..., description="Email or Username")
+    password: str = Field(..., description="Password")
+
+class ForgotPasswordRequest(BaseModel):
+    email: str = Field(..., description="Account Email")
+
+class ResetPasswordRequest(BaseModel):
+    email: str = Field(..., description="Account Email")
+    token: str = Field(..., description="Password Reset Code/Token")
+    new_password: str = Field(..., min_length=8, description="New Password")
+
+class UpdateThemeRequest(BaseModel):
+    theme: str = Field(..., description="Theme ID (navy, crimson, emerald)")
+

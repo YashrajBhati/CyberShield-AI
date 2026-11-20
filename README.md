@@ -200,3 +200,36 @@ For future extensions beyond the capstone timeline, we plan to implement:
 1. **Vector Database Integration**: Replace our local JSON embedding search with a lightweight vector database (e.g. ChromaDB or PgVector) for scaling context memory searches to thousands of records.
 2. **Adversarial URL Sandboxing**: Extend the URL reputation Checker tool with a headless browser API to render suspicious links and scan screenshots for visual similarity to banking login portals (Visual Typosquatting).
 3. **MFA Session Token Guard**: Implement active session security audits to detect token-hijacking links.
+
+---
+
+## 🎨 10. Theme Customization System
+
+CyberShield AI features a dynamic, persistent appearance customization engine allowing users to personalize the portal interface from the **Settings** menu:
+
+- **Predefined Palettes**:
+  - **Navy Blue (Default)**: Deep cybersecurity dark theme with electric cyan (`#00ffcc`) and cobalt highlights.
+  - **Crimson Red**: High-alert obsidian dark theme featuring bold neon crimson (`#ff3366`) and coral accents.
+  - **Emerald Green**: Matrix cyber-defense theme with bright mint green (`#10b981`) and emerald accents.
+- **Architecture**: Powered by CSS Variables (`--bg-color`, `--primary-neon`, `--secondary-neon`, `--panel-bg`, `--btn-gradient`, etc.) applied via `data-theme` root attributes on `document.documentElement`.
+- **Instant & Smooth UI Updates**: Theme switching updates all cards, navigation menus, buttons, forms, and highlights instantly without requiring a page reload, smoothly transitioning over 0.4 seconds.
+- **Local Storage Persistence**: The user's active theme selection is saved in `localStorage` (`cybershield_active_theme`) and automatically restored when the application is reopened.
+
+---
+
+## 🔐 11. Authentication & User Security System
+
+CyberShield AI includes a production-grade authentication and user security framework:
+
+- **Security & Hashing**: Password hashing via PBKDF2-HMAC-SHA256 (100,000 iterations + random salt).
+- **Session Tokens**: JWT access tokens (HMAC-SHA256, 24-hour expiration) stored in `localStorage`.
+- **Account Protection**: Rate limiting and account lockout (account locks for 15 minutes after 5 consecutive failed login attempts).
+- **Password Strength Rules**: Interactive live feedback verifying length (8+ chars), uppercase, lowercase, numbers, and special characters.
+- **REST Endpoints**:
+  - `POST /api/auth/register` - Account creation
+  - `POST /api/auth/login` - User authentication & token issuance
+  - `POST /api/auth/forgot-password` - Password reset token request
+  - `POST /api/auth/reset-password` - Token-verified password update
+  - `POST /api/auth/logout` - Session invalidation
+  - `GET /api/auth/me` - Profile lookup & JWT verification
+- **Guest Mode Fallback**: Users can choose "Continue as Guest" to test all scanning features without mandatory login.

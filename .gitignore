@@ -11,6 +11,8 @@ env/
 *.secret
 credentials.json
 service-account.json
+backend/data/users.json
+backend/data/test_users.json
 
 # Cache and Bytecode
 __pycache__/
